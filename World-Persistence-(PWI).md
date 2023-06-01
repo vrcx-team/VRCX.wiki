@@ -8,7 +8,7 @@ Without an easy, reliable way for VRChat worlds to maintain persistent data or s
 
 ## Limitations
 
-- Users must have VRCX installed with Logging enabled for the API to function.
+- Users must have VRCX installed and VRChat logging enabled(enabled by default) for the API to function.
 - Users must enable "Allow Untrusted URLs" to facilitate world-VRCX communication, as loopback URLs like 127.0.0.1 aren't whitelisted.
 - Due to reliance on log files for data retrieval from worlds, this system isn't available to quest users.
 
