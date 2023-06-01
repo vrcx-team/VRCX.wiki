@@ -30,8 +30,6 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Example request**: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
 
-[**Example UdonSharpBehaviour**](https://gist.github.com/GroovyTeacup/73e71979043b5a57eb146d0a02e90ed0)
-
 **Each individual world has a total data cap of 10MB shared across all their data entries. If the world hits this cap, all subsequent storage requests will fail.**
 
 # Endpoints
