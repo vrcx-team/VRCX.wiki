@@ -20,15 +20,22 @@ The data is stored as key-value pairs in the database with each world having a u
 
 ## Usage: Overview
 
-1. Initialize a valid connection to VRCX using the `/vrcx/data/init` endpoint. This will provide a connection key in the response, necessary for storing new data. You can make this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
+1. Initialize a valid connection to VRCX. You can do this by either explicity calling the `/vrcx/data/init` endpoint, or just using any of the data request endpoints like `/vrcx/data/getall` and they will initialize the current world automatically. This will provide a connection key in the response, necessary for storing new data. You can make this and the following requests with [Udon String Loading](https://docs.vrchat.com/docs/string-loading)
 
-2. Retrieve data using the `/vrcx/data/get` or `/vrcx/data/getbulk` endpoints to request data from the database using specific keys. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
+2. Retrieve data using the `/vrcx/data/getx` endpoints to request data from the database. You can define the URLs needed for the keys you want to retrieve at compile time and request them afterwards. You don't need a connection key for this.
 
 **Example request**: `http://127.0.0.1:22500/vrcx/data/get?key=test`
 
 3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests! Use [VRCJson](https://docs.vrchat.com/docs/vrcjson) for parsing and serializing json
 
 **Example request**: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
+
+For store requests: 
+- `requestType` must be defined
+- `connectionKey` must be set to a connection key received from the API.
+- `value` must *always* be a string.
+
+If your request is invalid or otherwise malformed, the request will fail and your data will not be stored. If you suspect this is happening, you can look at the VRCX.log file or use the `/vrcx/data/lasterror` endpoint to see the last store error, if any.
 
 **Each individual world has a total data cap of 10MB shared across all their data entries. If the world hits this cap, all subsequent storage requests will fail.**
 
@@ -46,17 +53,18 @@ The data is stored as key-value pairs in the database with each world having a u
 
 ## /vrcx/data/init
 
-**Description:** Initializes a connection to PWI. This must be called before any other endpoints or logging can be used.
+**Description:** Initializes a connection to PWI. 
 
 **URL:** `/vrcx/data/init`
 
 **Parameters:**
 
-- `debug`: (boolean) If true, the current world ID will be set to `wrld_12345` and the connection key will be set and returned as `12345`. This is useful for testing your implementation without having to be in a world.
+- `debug`: (boolean) If true, the current world ID will be set to `wrld_12345` and the connection key will be set and returned as `12345`. This is useful for testing your implementation/requests without having to be in a world. You can request this and the other endpoints from your browser.
 
 **Response:** JSON object with the following properties:
 
 - `ok`: (boolean) Indicates whether the request was successful.
+- `connectionKey`: (string) The connection key for the current world. Null if request failed. (Yes this is a duplicate)
 - `data`: (string) The connection key for the current world. Null if request failed.
 - `error`: (string) Contains an error message if the request was not successful. Null otherwise.
 
@@ -77,11 +85,11 @@ The data is stored as key-value pairs in the database with each world having a u
 **Parameters:**
 
 - `key`: (string) The key to retrieve the value of.
-- `world`: (string) (Optional) A world ID to retrieve the given key from. The world in question must allow external reads otherwise the request will fail. If the world specified isn't in the DB or doesn't allow external reads, `ok` will be false, `error` will have a message with details, and `data` will be null with code `200`.
 
 **Response:** JSON object with the following properties:
 
 - `ok`: (boolean) Indicates whether the request was successful.
+- `connectionKey`: (string) The connection key for the current world.
 - `data`: (string) The value of the key in the local database. Null if request failed.
 - `error`: (string) Contains an error message if the request was not successful. Null otherwise.
 
@@ -107,6 +115,7 @@ The data is stored as key-value pairs in the database with each world having a u
 **Response:** JSON object with the following properties:
 
 - `ok`: (boolean) Indicates whether the request was successful.
+- `connectionKey`: (string) The connection key for the current world.
 - `data`: (object) An object containing the values of the keys in the local database in a key:value format. Null if request failed.
 - `error`: (string) Contains an error message if the request was not successful. Null otherwise.
 
@@ -120,10 +129,9 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Parameters:**
 
-- `world`: (string) A world ID to retrieve all keys from. The world in question must allow external reads otherwise the request will fail. If the world specified isn't in the DB or doesn't allow external reads, `ok` will be false, `error` will have a message with details, and `data` will be null with code `200`.
-
 **Response:** JSON object with the following properties:
 
 - `ok`: (boolean) Indicates whether the request was successful.
+- `connectionKey`: (string) The connection key for the current world.
 - `data`: (object) An object containing the values of the keys in the local database in a key:value format. Null if request failed.
 - `error`: (string) Contains an error message if the request was not successful. Null otherwise.
