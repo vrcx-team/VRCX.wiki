@@ -8,3 +8,6 @@ To install a theme place `custom.css` into your `%AppData%\VRCX` folder then pre
 
 [Material 3](https://github.com/kamiya10/VRCX-theme/tree/main/m3) by [Kamiya](https://github.com/kamiya10)
 ![material-3](https://user-images.githubusercontent.com/11171153/190136730-65268fac-1dab-4528-813c-b4d5e5e86f7d.png)
+
+[Source VGUI](https://github.com/information-redacted/vrcx-vgui) by [information-redacted](https://github.com/information-redacted)
+![vgui](https://i.imgur.com/0oRiJbG.png)
