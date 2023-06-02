@@ -32,7 +32,7 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Each individual world has a total data cap of 10MB shared across all their data entries. If the world hits this cap, all subsequent storage requests will fail.**
 
-**Example UdonBehaviour**: https://gist.github.com/GroovyTeacup/6ba475ba1f02d7034279ec8155f46f14
+**Example UdonBehaviour** (Credit to [Nekromateion](https://github.com/Nekromateion)): https://gist.github.com/GroovyTeacup/6ba475ba1f02d7034279ec8155f46f14
 
 # Endpoints
 
