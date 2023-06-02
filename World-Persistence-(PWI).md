@@ -32,6 +32,8 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Each individual world has a total data cap of 10MB shared across all their data entries. If the world hits this cap, all subsequent storage requests will fail.**
 
+**Example UdonBehaviour**: https://gist.github.com/GroovyTeacup/6ba475ba1f02d7034279ec8155f46f14
+
 # Endpoints
 
 ## /vrcx/status
@@ -99,6 +101,24 @@ The data is stored as key-value pairs in the database with each world having a u
 **Parameters:**
 
 - `keys`: (string) A comma-separated list of keys to retrieve the values of.
+
+**Response:** JSON object with the following properties:
+
+- `ok`: (boolean) Indicates whether the request was successful.
+- `data`: (object) An object containing the values of the keys in the local database in a key:value format. Null if request failed.
+- `error`: (string) Contains an error message if the request was not successful. Null otherwise.
+
+## /vrcx/data/getall
+
+**Description:** Retrieves all values from the local database for your world.
+
+**URL:** `/vrcx/data/getall`
+
+**Example Request:** `http://127.0.0.1:22500/vrcx/data/getall`
+
+**Parameters:**
+
+- `world`: (string) A world ID to retrieve all keys from. The world in question must allow external reads otherwise the request will fail. If the world specified isn't in the DB or doesn't allow external reads, `ok` will be false, `error` will have a message with details, and `data` will be null with code `200`.
 
 **Response:** JSON object with the following properties:
 
