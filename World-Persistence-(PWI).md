@@ -43,6 +43,8 @@ If your request is invalid or otherwise malformed, the request will fail and you
 
 **Example Usage** (Yes its spaghetti code): https://gist.github.com/GroovyTeacup/38817d6807e63f3c78b03b0417e7f600
 
+A world running this example code can be found here: https://vrchat.com/home/world/wrld_ddbdbb3a-082b-4b23-bf51-a9fd391bbc55
+
 # Endpoints
 
 ## /vrcx/status
