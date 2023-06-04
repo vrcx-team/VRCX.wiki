@@ -10,6 +10,8 @@ To make use of this system as a user, follow these steps:
 - Make sure that VRCX is open when you join a world supporting PWI
     - If you close/re-open VRCX while the world is using PWI, there's a good chance the world will break or not work as expected.
 
+If you're using the standalone quest client, this feature won't work for you.
+
 ## Overview
 
 Without an easy, reliable way for VRChat worlds to maintain persistent data or save states, it is yet another way creators are limited when it comes to creating content in VRC. PWI tries to bridge this gap by providing a system to store arbitrary string data on a local database for each user.
