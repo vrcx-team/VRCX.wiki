@@ -2,6 +2,14 @@
 
 This feature aims to give content creators the ability to store user-machine-specific string data in a local database, thereby facilitating a level of data persistence within VRChat worlds not easily possible otherwise.
 
+# I'm not a developer! How do I use this?
+
+To make use of this system as a user, follow these steps:
+- Make sure you have "Allow Untrusted URLs" enabled in your "Comfort & Safety" VRChat Settings.
+- If you have Logging disabled, you will need to re-enable it. If you don't know what this means, it probably doesn't apply.
+- Make sure that VRCX is open when you join a world supporting PWI
+    - If you close/re-open VRCX while the world is using PWI, there's a good chance the world will break or not work as expected.
+
 ## Overview
 
 Without an easy, reliable way for VRChat worlds to maintain persistent data or save states, it is yet another way creators are limited when it comes to creating content in VRC. PWI tries to bridge this gap by providing a system to store arbitrary string data on a local database for each user.
