@@ -46,7 +46,61 @@ https://github.com/GroovyTeacup/PWIManager
 
 A world running this prefab and its example script can be found here: https://vrchat.com/home/world/wrld_ddbdbb3a-082b-4b23-bf51-a9fd391bbc55
 
+# Log Request Types
+
+The following request types are various ways that worlds can log in order to perform certain operations.
+
+## `store`
+
+The `store` requestType stores a string in the world database under a given `key` with a `value`
+
+**JSON Format**
+- `requestType`: (string) The type of request
+- `connectionKey`: (string) The connection key for the current world.
+- `key`: (string) The key to store `value` under in the database.
+- `value`: (string) Arbitrary string data.
+
+**Example Log Line:** `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
+
+## `delete`
+
+The `delete` requestType deletes a given key in the world database.
+
+**JSON Format**
+- `requestType`: (string) The type of request
+- `connectionKey`: (string) The connection key for the current world
+- `key`: (string) The key to delete
+
+**Example Log Line:** `[VRCX-World] {"requestType": "delete", "connectionKey": "test-connection-key", "key": "test"}`
+
+## `delete-all`
+
+The `delete-all` requestType deletes all data in the database under the current world.
+
+**JSON Format**
+- `requestType`: (string) The type of request
+- `connectionKey`: (string) The connection key for the current world.
+
+**Example Log Line:** `[VRCX-World] {"requestType": "delete-all", "connectionKey": "test-connection-key"}`
+
+## `set-setting`
+
+The `set-setting` requestType sets a given setting `key` on a world to `value`. Currently only supports changing `externalReads`
+
+**JSON Format**
+- `requestType`: (string) The type of request
+- `connectionKey`: (string) The connection key for the current world.
+- `key`: (string) The key of the setting to set
+- `value`: (string) What to set the setting to. May be parsed differently depending on setting.
+
+**Example Log Line:** `[VRCX-World] {"requestType": "set-setting", "connectionKey": "test-connection-key", "key": "externalReads", "value": "true"`
+
+### Valid World Settings:
+**externalReads** - Setting this to true will allow other worlds to read from your data pool, given that they provide your world's ID in a data request. If false, which it is by default, other worlds will not be able to access your world's data entries.
+
 # Endpoints
+
+The following URLs are the various endpoints for worlds to communicate with VRCX through the String Loading methods.
 
 ## /vrcx/status
 
@@ -88,6 +142,7 @@ A world running this prefab and its example script can be found here: https://vr
 **Parameters:**
 
 - `key`: (string) The key to retrieve the value of.
+- `world`: (string) (Optional) A world ID to retrieve the given key from. The world in question must allow external reads otherwise the request will return null. If the world in question doesn't exist in the user's DB, it will also return null.
 
 **Response:** JSON object with the following properties:
 
@@ -114,6 +169,7 @@ A world running this prefab and its example script can be found here: https://vr
 **Parameters:**
 
 - `keys`: (string) A comma-separated list of keys to retrieve the values of.
+- `world`: (string) (Optional) A world ID to retrieve the given key from. The world in question must allow external reads otherwise the request will return null. If the world in question doesn't exist in the user's DB, it will also return null.
 
 **Response:** JSON object with the following properties:
 
@@ -131,6 +187,8 @@ A world running this prefab and its example script can be found here: https://vr
 **Example Request:** `http://127.0.0.1:22500/vrcx/data/getall`
 
 **Parameters:**
+
+- `world`: (string) (Optional) A world ID to retrieve the given key from. The world in question must allow external reads otherwise the request will return null. If the world in question doesn't exist in the user's DB, it will also return null.
 
 **Response:** JSON object with the following properties:
 
