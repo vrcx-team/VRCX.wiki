@@ -58,6 +58,7 @@ The following request types are various ways that worlds can log in order to per
 ## `store`
 
 The `store` requestType stores a string in the world database under a given `key` with a `value`.
+
 If `value` is null or empty, your request will fail. Use the `delete` requestType to delete data.
 
 **JSON Format**
