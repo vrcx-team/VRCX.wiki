@@ -36,14 +36,9 @@ The data is stored as key-value pairs in the database with each world having a u
 
 **Example request**: `http://127.0.0.1:22500/vrcx/data/get?key=test`
 
-3. Store data in the local database by logging data to VRChat's log file, adhering to following format. Not following this format or not providing a valid connection key will result in the data not being stored. Test your requests! Use [VRCJson](https://docs.vrchat.com/docs/vrcjson) for parsing and serializing json
+3. Store data in the local database by logging data to VRChat's log file, adhering to the requestType's format. Not following the format or not providing a valid connection key will result in the data not being stored. Test your requests! Use [VRCJson](https://docs.vrchat.com/docs/vrcjson) for parsing and serializing JSON.
 
 **Example request**: `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
-
-For store requests: 
-- `requestType` must be defined
-- `connectionKey` must be set to a connection key received from the API.
-- `value` must *always* be a string.
 
 If your request is invalid or otherwise malformed, the request will fail and your data will not be stored. If you suspect this is happening, you can look at the VRCX.log file or use the `/vrcx/data/lasterror` endpoint to see the last store error, if any.
 
@@ -62,7 +57,8 @@ The following request types are various ways that worlds can log in order to per
 
 ## `store`
 
-The `store` requestType stores a string in the world database under a given `key` with a `value`
+The `store` requestType stores a string in the world database under a given `key` with a `value`.
+If `value` is null or empty, your request will fail. Use the `delete` requestType to delete data.
 
 **JSON Format**
 - `requestType`: (string) The type of request
