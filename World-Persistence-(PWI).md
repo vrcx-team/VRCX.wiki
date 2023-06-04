@@ -39,11 +39,12 @@ If your request is invalid or otherwise malformed, the request will fail and you
 
 **Each individual world has a total data cap of 10MB shared across all their data entries. If the world hits this cap, all subsequent storage requests will fail.**
 
-**Example UdonBehaviour** (Credit to [Nekromateion](https://github.com/Nekromateion)): https://gist.github.com/GroovyTeacup/6ba475ba1f02d7034279ec8155f46f14
+### PWI Manager Prefab
+PWI Manager is a simple but fully-featured implementation of this API that can be dropped into a project and used as-is.
 
-**Example Usage** (Yes its spaghetti code): https://gist.github.com/GroovyTeacup/38817d6807e63f3c78b03b0417e7f600
+https://github.com/GroovyTeacup/PWIManager
 
-A world running this example code can be found here: https://vrchat.com/home/world/wrld_ddbdbb3a-082b-4b23-bf51-a9fd391bbc55
+A world running this prefab and its example script can be found here: https://vrchat.com/home/world/wrld_ddbdbb3a-082b-4b23-bf51-a9fd391bbc55
 
 # Endpoints
 
