@@ -187,7 +187,7 @@ The following URLs are the various endpoints for worlds to communicate with VRCX
 
 ## /vrcx/data/getall
 
-**Description:** Retrieves all values from the local database for your world.
+**Description:** Retrieves all values from the local database for your world. (This is limited to getting, at most, 10000 keys)
 
 **URL:** `/vrcx/data/getall`
 
