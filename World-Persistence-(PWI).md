@@ -64,7 +64,7 @@ If `value` is null or empty, your request will fail. Use the `delete` requestTyp
 **JSON Format**
 - `requestType`: (string) The type of request
 - `connectionKey`: (string) The connection key for the current world.
-- `key`: (string) The key to store `value` under in the database.
+- `key`: (string) The key to store `value` under in the database. **Max length 255**
 - `value`: (string) Arbitrary string data.
 
 **Example Log Line:** `[VRCX-World] {"requestType": "store", "connectionKey": "test-connection-key", "key": "test", "value": "testvalue"}`
