@@ -24,6 +24,8 @@ If the world persistence system(s) released by VRChat are satisfactory, PWI will
 
 TLDR; If VRC world persistence is lackluster, we won't be going anywhere. If it isn't, we'll help creators migrate over.
 
+If you'd like to know more or ask questions about PWI, feel free to ask in the discord: https://vrcx.pypy.moe/discord
+
 ## Overview
 
 Without an easy, reliable way for VRChat worlds to maintain persistent data or save states, it is yet another way creators are limited when it comes to creating content in VRC. PWI tries to bridge this gap by providing a system to store arbitrary string data on a local database for each user.
