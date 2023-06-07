@@ -12,6 +12,18 @@ To make use of this system as a user, follow these steps:
 
 If you're using the standalone quest client, this feature won't work for you.
 
+# WARNING - Developers
+
+Please be aware that this project is in a somewhat unusual state as per the github issue below created by Tupper.
+
+https://github.com/vrcx-team/VRCX/issues/567
+
+If their timeline is to be taken at face value, it's likely that this feature will break sometime in the coming months depending on whether they permit a whitelisted port range or not. If, when released, PWI breaks and VRChat's world persistence system doesn't meet feature parity with PWI and/or has other issues, we have plans to get it to work regardless of the security changes, though the exact implementation is still blurry.
+
+If the world persistence system(s) released by VRChat are satisfactory, PWI will likely cease and tools will be provided to world creators to migrate user data as seamlessly as feasible. This all depends on VRChat as to how it'll be done and rolled out. Depending on how the security update turns out and if there's any demand for it, PWI may remain regardless.
+
+TLDR; If VRC world persistence is lackluster, we won't be going anywhere. If it isn't, we'll help creators migrate over.
+
 ## Overview
 
 Without an easy, reliable way for VRChat worlds to maintain persistent data or save states, it is yet another way creators are limited when it comes to creating content in VRC. PWI tries to bridge this gap by providing a system to store arbitrary string data on a local database for each user.
