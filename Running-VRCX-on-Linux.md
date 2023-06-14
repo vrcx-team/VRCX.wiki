@@ -1,5 +1,7 @@
 Guide made by [RinLovesYou](https://github.com/RinLovesYou)
 
+- Download latest GitHub action Artifact zip for the Linux branch from [here](https://github.com/vrcx-team/VRCX/actions)
+
 - Installing Wine
 
   - Arch Linux: Wine can be installed by enabling the [multilib](https://wiki.archlinux.org/title/Multilib) repository and running `sudo pacman -S wine`
