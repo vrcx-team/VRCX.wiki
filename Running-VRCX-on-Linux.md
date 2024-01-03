@@ -9,8 +9,9 @@ Guide made by [RinLovesYou](https://github.com/RinLovesYou)
   - Ubuntu: Please refer to the [wiki](https://wiki.winehq.org/Ubuntu)
 
 - Winetricks Magic
+  > After v2023.12.24 (.NET 8.0) Wine 9.0-rc1 or later is now required.
 
-  > It is imperative that you are using Wine 7.0rc5 or later! this has not been tested on earlier versions. Wine 7.0 Finally allows for full installation of the .net framework, which is needed for VRCX to function.
+  > ~~It is imperative that you are using Wine 7.0rc5 or later! this has not been tested on earlier versions. Wine 7.0 Finally allows for full installation of the .net framework, which is needed for VRCX to function.~~
 
   - Start over with a clean wine prefix. Either create one for VRCX or `rm -rf ~/.wine` and use the main prefix.
 
