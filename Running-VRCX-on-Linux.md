@@ -1,4 +1,4 @@
-## Install Script: https://github.com/vrcx-team/VRCX/Linux
+## Install Script: https://github.com/vrcx-team/VRCX/tree/master/Linux
 
 
 ### --- Old Guide ---
