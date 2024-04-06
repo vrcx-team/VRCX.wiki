@@ -1,4 +1,7 @@
-### Up to date Linux branch: https://github.com/galister/VRCX/releases/latest
+## Install Script: https://github.com/vrcx-team/VRCX/Linux
+
+
+### --- Old Guide ---
 
 Guide made by [RinLovesYou](https://github.com/RinLovesYou)
 
