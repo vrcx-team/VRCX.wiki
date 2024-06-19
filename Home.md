@@ -4,14 +4,7 @@ Here you'll find feature documentation, developer resources, and general informa
 
 ## Common issues
 
-### **VRCX running slow**
-
-- Settings > Appearance > Max Table Size
-  - Lower this value to something like 100 this will decrease the amount of table entries stored in RAM.
-- Settings > Advanced > Auto Clear Cache
-  - Lower this interval to something like 3 hours this will decrease the amount of unnecessary worlds, users and avatars stored in RAM.
-
-### **VRCX opens to a white screen**
+### **VRCX wont open or opens to a white screen**
 
 This can be caused by a many different things here's a list of things to try:
 
@@ -21,11 +14,17 @@ This can be caused by a many different things here's a list of things to try:
 - Remove AVerMedia AssistCentral this is known to cause problems with VRCX for some unknown reason.
 - Unstable RAM can be a potential cause, remove any RAM overclock and run MemTest86.
 - Run VRCX as administrator, this can fix it on some rare occasions.
-- Test a fresh database, first close VRCX then backup your current database by opening `%AppData%\VRCX\` and renaming `VRCX.sqlite3` to something like `Backup.sqlite3`, if this solves it but you'd like to still keep your data follow the steps bellow on how to repair your database.
+- Test a fresh database, first close VRCX then backup your current database by opening `%AppData%` and renaming the `VRCX` folder to something like `VRCX.Backup`, if this solves it but you'd like to still keep your data follow the steps bellow on how to repair your database.
+
+### **VRCX running slow**
+
+- Settings > Appearance > Max Table Size
+  - Lower this value to something like 100 this will decrease the amount of table entries stored in RAM.
+- Settings > Advanced > Auto Clear Cache
+  - Lower this interval to something like 3 hours this will decrease the amount of unnecessary worlds, users and avatars stored in RAM.
 
 ### **SteamVR Overlay not working**
 
-- Try launch VRCX with the launch parameter `--gpufix`.
 - Disable SteamVR safe mode.
 - If your computer has an iGPU follow these [steps](https://www.windowsdigitals.com/force-chrome-firefox-game-to-use-nvidia-gpu-integrated-graphics/).
 
