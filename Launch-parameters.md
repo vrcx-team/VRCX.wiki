@@ -1,7 +1,7 @@
 # VRCX Launch parameters
 - `--debug` launch Chromium DevTools with VRCX.
 - `--config="C:\VRCX"` set a custom path for VRCX's config and database.
-- `--gpufix` set VRCX overlay rendering GPU to index 1 forcing the overlay to render to a secondary dedicated GPU or if you're using an integrated GPU it will force rendering to your dedicated GPU.
+- `--proxy-server="127.0.0.1:8080"` set a HTTP/SOCKS proxy server for VRCX to use.
 
 ## VRCX Protocol/Launch Commands
 - `vrcx://user/usr_id` open VRCX user dialog.
