@@ -14,3 +14,8 @@
 - `vrcx://import/world/wrld_id,wrld_id...` open VRCX world favorites import dialog.
 - `vrcx://import/friend/usr_id,usr_id...` open VRCX friend favorites import dialog.
 - `vrcx://addavatardb/https://website/vrcx_search.php` open VRCX remote avatar database provider dialog.
+
+## VRCX.json
+- `VRCX_DatabaseLocation` set a custom path for SQLite database, e.g. `C:\\VRCX.sqlite3`
+   - **NOTE** when moving your database be sure to move `VRCX.sqlite3-shm` and `VRCX.sqlite3-wal` along with `VRCX.sqlite3`.
+- `VRCX_ProxyServer` set a HTTP/SOCKS proxy server for VRCX to use, e.g. `127.0.0.1:8080`
