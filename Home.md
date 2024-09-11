@@ -39,10 +39,9 @@ This can be caused by a many different things here's a list of things to try:
 - File > Close Database
 - Rename `VRCX.sqlite3` in `%AppData%\VRCX\` to something like `Backup.sqlite3`.
 - File > Import > Database from SQL file...
-- Click Yes to creating a new database.
-- Save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
+- It will immediately ask you where to save the newly created database, save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
 - File > Write Changes.
-- Close DB Browser and delete the no longer needed `*.sql` export file.
+- Close DB Browser and delete the no longer needed `VRCX.sqlite3.sql` export file.
 
 ## Keyboard shortcuts
 
