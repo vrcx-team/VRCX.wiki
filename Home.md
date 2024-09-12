@@ -46,6 +46,7 @@ This can be caused by a many different things here's a list of things to try:
 - It will immediately ask you where to save the newly created database, save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
 - File > Write Changes.
 - Close DB Browser and delete the no longer needed `VRCX.sqlite3.sql` export file.
+- Start using VRCX as usual.
 
 > **Method.2** (if method.1 not works)
 - Close VRCX.
@@ -55,6 +56,7 @@ This can be caused by a many different things here's a list of things to try:
 - Browse to `%AppData%\VRCX\` then select `Backup.sqlite3`.
 - File > Save Database As
 - It will immediately ask you where to save the newly created database, save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
+- Close DB Browser and start using VRCX as usual.
 
 
 ## Keyboard shortcuts
