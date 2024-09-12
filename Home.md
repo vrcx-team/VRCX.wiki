@@ -49,7 +49,6 @@ This can be caused by a many different things here's a list of things to try:
 
 > **Method.2** (if method.1 not works)
 - Close VRCX.
-- Browse to `%AppData%\VRCX\` then select `VRCX.sqlite3` using File Explorer.
 - Rename `VRCX.sqlite3` in `%AppData%\VRCX\` to something like `Backup.sqlite3`.
 - Install [DB Browser for SQLite](https://sqlitebrowser.org/).
 - File > Open Database...
