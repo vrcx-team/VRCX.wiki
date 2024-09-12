@@ -16,6 +16,7 @@ This can be caused by a many different things here's a list of things to try:
 - Run VRCX as administrator, this can fix it on some rare occasions.
 - Test a fresh database, first close VRCX then backup your current database by opening `%AppData%` and renaming the `VRCX` folder to something like `VRCX.Backup`, if this solves it but you'd like to still keep your data follow the steps bellow on how to repair your database.
 
+
 ### **VRCX running slow**
 
 - Settings > Appearance > Max Table Size
@@ -23,13 +24,16 @@ This can be caused by a many different things here's a list of things to try:
 - Settings > Advanced > Auto Clear Cache
   - Lower this interval to something like 3 hours this will decrease the amount of unnecessary worlds, users and avatars stored in RAM.
 
+
 ### **SteamVR Overlay not working**
 
 - Disable SteamVR safe mode.
 - If your computer has an iGPU follow these [steps](https://www.windowsdigitals.com/force-chrome-firefox-game-to-use-nvidia-gpu-integrated-graphics/).
 
+
 ### **How to repair VRCX database**
 
+> **Method.1**
 - Close VRCX.
 - Install [DB Browser for SQLite](https://sqlitebrowser.org/).
 - File > Open Database...
@@ -42,6 +46,17 @@ This can be caused by a many different things here's a list of things to try:
 - It will immediately ask you where to save the newly created database, save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
 - File > Write Changes.
 - Close DB Browser and delete the no longer needed `VRCX.sqlite3.sql` export file.
+
+> **Method.2** (if method.1 not works)
+- Close VRCX.
+- Browse to `%AppData%\VRCX\` then select `VRCX.sqlite3` using File Explorer.
+- Rename `VRCX.sqlite3` in `%AppData%\VRCX\` to something like `Backup.sqlite3`.
+- Install [DB Browser for SQLite](https://sqlitebrowser.org/).
+- File > Open Database...
+- Browse to `%AppData%\VRCX\` then select `Backup.sqlite3`.
+- File > Save Database As
+- It will immediately ask you where to save the newly created database, save it in `%AppData%\VRCX\` as `VRCX.sqlite3`.
+
 
 ## Keyboard shortcuts
 
