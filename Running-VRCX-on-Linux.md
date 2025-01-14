@@ -1,7 +1,19 @@
-## Install Script: https://github.com/vrcx-team/VRCX/tree/master/Linux
+For our Linux builds we use Electron because it has a natively supported browser, unlike our Cef builds for Windows.
 
+- Download latest AppImage from [Releases](https://github.com/vrcx-team/VRCX/releases) or Beta/Nightly version available [here](https://github.com/Natsumi-sama/VRCX/releases).
+- Install Dotnet runtime from your package manager e.g.
+  - arch `sudo pacman -S dotnet-runtime`
+  - ubuntu `sudo apt install dotnet-runtime-8.0`
+  - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
+- AppImage will automatically be moved to `~/Applications/` if this is undesirable for whatever reason running with the launch arg `--no-install` will disable this behavior.
+- Additional community provided information [here](https://lvra.gitlab.io/docs/vrchat/vrcx/).
+- For support we have a Linux support channel on our [Discord](https://vrcx.app/discord).
 
-### --- Old Guide ---
+---
+
+### --- Old Wine Guide ---
+
+### Install Script: https://github.com/vrcx-team/VRCX/tree/master/Linux
 
 Guide made by [RinLovesYou](https://github.com/RinLovesYou)
 
