@@ -1,3 +1,7 @@
+# Warning
+
+PWI will be removed soon due to native VRC implementation.
+
 # PWI: VRCX Persistent World Interface
 
 This feature aims to give content creators the ability to store user-machine-specific string data in a local database, thereby facilitating a level of data persistence within VRChat worlds not easily possible otherwise.
