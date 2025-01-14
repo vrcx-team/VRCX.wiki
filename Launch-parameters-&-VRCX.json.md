@@ -20,3 +20,6 @@
    - **NOTE** when moving your `VRCX.sqlite3` database be sure to move `VRCX.sqlite3-shm` and `VRCX.sqlite3-wal` as well, if they exist.
    - **NOTE** be sure to replace every backslash in the path with 2 backslashes to insure the JSON is valid.
 - `VRCX_ProxyServer` set a HTTP/SOCKS proxy server for VRCX to use, e.g. `127.0.0.1:8080`
+
+## VRCX Linux
+- `--no-install` disable moving AppImage to `~/Applications` 
