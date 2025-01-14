@@ -1,9 +1,9 @@
-- Get source code
+## Windows
 
+- Get source code
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
 
 - Build .NET
-
   - Install [.NET 8.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
   - Install [Microsoft Visual C++ 2019](https://aka.ms/vs/17/release/vc_redist.x64.exe)
   - Install [Visual Studio](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider) if they aren't already installed.
@@ -13,10 +13,33 @@
   - [Build](https://docs.microsoft.com/en-us/visualstudio/ide/building-and-cleaning-projects-and-solutions-in-visual-studio) Solution.
 
 - Build Node.js
-
   - Download and install [Node.js](https://nodejs.org/en/download/).
   - Run `build-node.js.cmd`.
   - Run `make-junction.cmd`.
 
 - Create release zip
   - Run `make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org).
+
+## Linux
+
+- Get source code
+  - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
+
+- Build .NET
+  - Install Dotnet 8.0 SDK
+    - arch `sudo pacman -S dotnet-sdk`
+    - ubuntu `sudo apt install dotnet-sdk-8.0`
+    - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
+  - Build with GUI or CLI
+    - Open .sln file with Rider, restore nuget packages and build VRCX-Electron.
+    - Run `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:Platform=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m --self-contained`
+
+- Build Node.js
+  - Install nodejs and npm
+    - arch `sudo pacman -S nodejs npm`
+    - ubuntu `sudo apt install nodejs npm`
+    - other [Installing Node.js via Package Managers](https://nodejs.org/en/download/package-manager/all)
+  - Restore node modules, only necessity for first build `npm ci`
+  - Build main app `npm run prod-linux` or `npm run watch-linux`
+  - Build electron, only necessity for first build `build-electron`
+  - Launch app `start-electron`
