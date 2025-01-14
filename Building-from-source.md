@@ -4,7 +4,7 @@
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
 
 - Build .NET
-  - Install [.NET 8.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+  - Install [.NET 9.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
   - Install [Microsoft Visual C++ 2019](https://aka.ms/vs/17/release/vc_redist.x64.exe)
   - Install [Visual Studio](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider) if they aren't already installed.
   - In Visual Studio "Open Project/Solution" and browse to the [Solution file](https://docs.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file) provided inside the downloaded source code.
