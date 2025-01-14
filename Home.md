@@ -2,6 +2,10 @@ Welcome to the VRCX wiki!
 
 Here you'll find feature documentation, developer resources, and general information such as info below.
 
+## Transfer VRCX data to a new PC
+- All VRCX data is stored in a SQLite database inside your `%AppData%\VRCX` folder `VRCX.sqlite3`, `VRCX.sqlite3-shm`, `VRCX.sqlite3-wal` and `VRCX.json` contains a few extra settings.
+- TL;DR: Copy `%AppData%\VRCX` (C:\Users\\**_user_**\AppData\Roaming\VRCX) folder from your old PC to the same location on your new PC.
+
 ## Common issues
 
 ### **VRCX wont open or opens to a white screen**
