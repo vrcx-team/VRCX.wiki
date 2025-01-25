@@ -22,4 +22,5 @@
 - `VRCX_ProxyServer` set a HTTP/SOCKS proxy server for VRCX to use, e.g. `127.0.0.1:8080`
 
 ## VRCX Linux
-- `--no-install` disable moving AppImage to `~/Applications` 
+- `--no-install` disable moving AppImage to `~/Applications`
+- `--x11` use x11 instead of Wayland.
