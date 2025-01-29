@@ -27,7 +27,7 @@
 
 - Build .NET
   - Install Dotnet 8.0 SDK
-    - arch `sudo pacman -S dotnet-sdk`
+    - arch `sudo pacman -S dotnet-sdk-8.0`
     - ubuntu `sudo apt install dotnet-sdk-8.0`
     - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
   - Build with GUI or CLI
