@@ -41,5 +41,5 @@
     - other [Installing Node.js via Package Managers](https://nodejs.org/en/download/package-manager/all)
   - Restore node modules, only necessity for first build `npm ci`
   - Build main app `npm run prod-linux` or `npm run watch-linux`
-  - Build electron, only necessity for first build `build-electron`
-  - Launch app `start-electron`
+  - Build electron, only necessity for first build `npm run build-electron`
+  - Launch app `npm run start-electron`
