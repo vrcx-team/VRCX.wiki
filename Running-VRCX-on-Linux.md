@@ -4,6 +4,7 @@ For our Linux builds we use Electron because it has a natively supported browser
 - Install Dotnet runtime from your package manager e.g.
   - arch `sudo pacman -S dotnet-runtime-8.0`
   - ubuntu `sudo apt install dotnet-runtime-8.0`
+  - fedora `sudo dnf install dotnet-runtime-8.0`
   - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
 - AppImage will automatically be moved to `~/Applications/` if this is undesirable for whatever reason running with the launch arg `--no-install` will disable this behavior.
 - Additional community provided information [here](https://lvra.gitlab.io/docs/vrchat/vrcx/).
