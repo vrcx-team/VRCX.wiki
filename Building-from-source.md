@@ -26,9 +26,9 @@
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
 
 - Build .NET
-  - Install Dotnet 8.0 SDK
-    - arch `sudo pacman -S dotnet-sdk-8.0`
-    - ubuntu `sudo apt install dotnet-sdk-8.0`
+  - Install Dotnet 9.0 SDK
+    - arch `sudo pacman -S dotnet-sdk-9.0`
+    - ubuntu `sudo apt install dotnet-sdk-9.0`
     - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
   - Build with GUI or CLI
     - Open .sln file with Rider, restore nuget packages and build VRCX-Electron.
