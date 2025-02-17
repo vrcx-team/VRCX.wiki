@@ -10,3 +10,8 @@ A web-based application that visualizes your VRChat friend network using interac
 ### [VRCX Optimal Time](https://github.com/zkxs/vrcx-optimal-time)
 Uses your stored VRCX data to calculate when your friends are online. This data can then be used to chart the optimal times for you to play VRChat if you want to hang out with your friends!
 ![image](https://raw.githubusercontent.com/zkxs/vrcx-optimal-time/ef4525858fbb2c4811b2ca8f23feaf3b7807d446/doc/example-chart.svg)
+
+### [VRCX Photo Searcher](https://github.com/Saffrontea/VRCXPhotoSearcher)
+VRCXPhotoSearcher is a tool for organizing and quickly searching through your VRChat screenshot gallery.
+This project is specifically designed for VRChat players to improve accessibility to photos captured in the past.
+![image](https://github.com/Saffrontea/VRCXPhotoSearcher/blob/main/screenshots/topscreenshot.png?raw=true)
