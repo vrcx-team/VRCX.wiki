@@ -6,6 +6,7 @@
 ## VRCX Protocol/Launch Commands
 - `vrcx://user/usr_id` open VRCX user dialog.
 - `vrcx://avatar/avtr_id` open VRCX avatar dialog.
+- `vrcx://switchavatar/avtr_id` ask user to switch avatar.
 - `vrcx://group/grp_id` open VRCX group dialog.
 - `vrcx://world/wrld_id` open VRCX world dialog.
 - `vrcx://world/wrld_id:12345` open VRCX world dialog with instance.
