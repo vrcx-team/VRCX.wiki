@@ -25,3 +25,4 @@
 ## VRCX Linux
 - `--no-install` disable moving AppImage to `~/Applications`
 - `--x11` use x11 instead of Wayland.
+- `--icon="/icon.png"` set a custom icon with specified path.
