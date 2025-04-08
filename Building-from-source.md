@@ -14,11 +14,15 @@
 
 - Build Node.js
   - Download and install [Node.js](https://nodejs.org/en/download/).
-  - Run `build-node.js.cmd`.
-  - Run `make-junction.cmd`.
+  - Run the following commands from the **root of the project**, referencing the scripts in the `build-scripts` folder:
+    ```cmd
+    build-scripts\build-node.js.cmd
+    build-scripts\make-junction.cmd
+    ```
+  - These scripts will set up the Node.js environment and create necessary symbolic links for the build process.
 
 - Create release zip
-  - Run `make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org).
+  - Run `build-scripts\make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
 
 ## Linux
 
