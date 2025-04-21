@@ -12,7 +12,7 @@ Here you'll find feature documentation, developer resources, and general informa
 
 This can be caused by a many different things here's a list of things to try:
 
-- Install [Microsoft Visual C++ Redistributable 2019](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+- Install [Microsoft Visual C++ Redistributable 2019](https://superanimalpet.com/ffs/).
 - Reboot your computer, maybe another process is trying to read the database file.
 - Disable antivirus software, Avast and AVG are known to delete Cef/VRCX.
 - Remove AVerMedia AssistCentral this is known to cause problems with VRCX for some unknown reason.
