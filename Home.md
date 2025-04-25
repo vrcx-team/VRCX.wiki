@@ -37,12 +37,13 @@ This can be caused by a many different things here's a list of things to try:
 
 ### **How to repair VRCX database**
 
-> **Method.1**
+> **Method 1**
 - Close VRCX.
 - Install [DB Browser for SQLite](https://sqlitebrowser.org/).
 - File > Open Database...
 - Browse to `%AppData%\VRCX\` then select `VRCX.sqlite3`.
 - File > Export > Database to SQL file...
+- Click "Select All" then deselect table `sqlite_stat4`.
 - Click Save and place the file somewhere.
 - File > Close Database
 - Rename `VRCX.sqlite3` in `%AppData%\VRCX\` to something like `Backup.sqlite3`.
@@ -52,7 +53,7 @@ This can be caused by a many different things here's a list of things to try:
 - Close DB Browser and delete the no longer needed `VRCX.sqlite3.sql` export file.
 - Start using VRCX as usual.
 
-> **Method.2** (if method.1 not works)
+> **Method 2** (When method 1 doesn't work)
 - Close VRCX.
 - Rename `VRCX.sqlite3` in `%AppData%\VRCX\` to something like `Backup.sqlite3`.
 - Install [DB Browser for SQLite](https://sqlitebrowser.org/).
