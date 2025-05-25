@@ -21,6 +21,10 @@
     ```
   - These scripts will set up the Node.js environment and create necessary symbolic links for the build process.
 
+- Run
+  - `.\build\Cef\VRCX.exe`
+  - Auto build script changes with `npm run watch` then reload with `Ctrl + R`
+
 - Create release zip
   - Run `build-scripts\make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
 
