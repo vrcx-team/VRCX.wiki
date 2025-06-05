@@ -2,6 +2,7 @@
 - `--debug` launch Chromium DevTools with VRCX.
 - `--config="C:\VRCX"` set a custom path for VRCX's config and database.
 - `--proxy-server="127.0.0.1:8080"` set a HTTP/SOCKS proxy server for VRCX to use.
+- `--startup` auto added to the shortcut for starting VRCX at system startup, start minimized or in tray.
 
 ## VRCX Protocol/Launch Commands
 - `vrcx://user/usr_id` open VRCX user dialog.
