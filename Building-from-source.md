@@ -58,3 +58,14 @@
   - Build main app `npm run prod-linux` or `npm run watch-linux` for auto build
   - Build electron, only necessity for first build `npm run build-electron`
   - Launch app `npm run start-electron`
+
+
+## macOS (Unofficial support by @i0ntempest)
+- Install .NET 9 SDK, node and npm.
+- Only needed for Apple Silicon `export DOTNET_ROOT=/usr/local/share/dotnet/x64`
+- `node src-electron/patch-package-version.js `
+- Using x64 version of dotnet `/usr/local/share/dotnet/x64/dotnet build Dotnet/VRCX-Electron.csproj -c Release -a x64 -v detailed`
+- `npm install --arch=x64`
+- `npm run prod-linux --arch=x64`
+- Change deployment target based on your OS version `./node_modules/.bin/electron-builder -c.mac.minimumSystemVersion=15.0 -c.mac.target=dir -c.mac.identity=null -c.mac.category=public.app-category.utilities --x64`
+- Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
