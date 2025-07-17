@@ -60,7 +60,8 @@
   - Launch app `npm run start-electron`
 
 
-## macOS (Unofficial support by @i0ntempest)
+## macOS
+Unofficial support by @i0ntempest
 - Install .NET 9 x64 SDK, node and npm.
 - ARM64
   - `export DOTNET_ROOT=/usr/local/share/dotnet/x64`
