@@ -61,18 +61,25 @@
 
 
 ## macOS
-Unofficial support by @i0ntempest
-- Install .NET 9 x64 SDK, node and npm.
-- ARM64
+- ARM64 (Unofficial support by @i0ntempest)
+  - Install .NET 9 x64 SDK, node and npm.
   - `export DOTNET_ROOT=/usr/local/share/dotnet/x64`
   - `node src-electron/patch-package-version.js`
   - `/usr/local/share/dotnet/x64/dotnet build Dotnet/VRCX-Electron.csproj -c Release -a x64 -v detailed`
   - `npm install --arch=x64` 
   - `npm run prod-linux --arch=x64`
+  - Change deployment target based on your OS version `./node_modules/.bin/electron-builder -c.mac.minimumSystemVersion=15.0 -c.mac.target=dir -c.mac.identity=null -c.mac.category=public.app-category.utilities --x64`
+  - Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
 - x64
-  - `node src-electron/patch-package-version.js`
+  - Install [brew](https://brew.sh)
+  - `brew install --cask dotnet-sdk`
+  - `brew install node git`
+  - `git clone "https://github.com/vrcx-team/VRCX.git"`
+  - `cd VRCX`
   - `dotnet build Dotnet/VRCX-Electron.csproj -c Release`
-  - `npm install`
+  - `npm ci`
   - `npm run prod-linux`
-- Change deployment target based on your OS version `./node_modules/.bin/electron-builder -c.mac.minimumSystemVersion=15.0 -c.mac.target=dir -c.mac.identity=null -c.mac.category=public.app-category.utilities --x64`
-- Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
+  - `npm run build-electron`
+  - `npm run start-electron` or open ./VRCX/build folder for .app and .dmg files
+
+  
