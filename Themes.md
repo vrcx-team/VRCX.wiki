@@ -6,7 +6,7 @@ VRCX supports using Element-UI's built-in SCSS variables for custom themes.
 
 The theme definition file lives at:
 
-`/src/shared/constants/theme.js`
+`src/shared/constants/theme.js`
 
 Inside that file, each theme entry has these properties:
 
@@ -20,10 +20,10 @@ Inside that file, each theme entry has these properties:
   A boolean that determines whether the external program's title bar and other UI elements use a dark or light mode.
 
 - **name**  
-  The key for your theme's display name. You must add a corresponding entry in `i18n.json`.
+  The key for your theme's display name. You must add a corresponding entry in i18n.json.
 
 ```js
-// example snippet from /src/shared/constants/theme.js
+// example snippet from src/shared/constants/theme.js
 {
   cssFile: 'theme.myCustomTheme.scss',
   requiresDarkBase: false,
@@ -34,7 +34,7 @@ Inside that file, each theme entry has these properties:
 
 ### Override SCSS Variables in Your Theme
 
-In your custom SCSS file (for example `src/styles/theme.myCustomTheme.scss`), first override any Element-UI variables you need, then import the full Element-UI stylesheet:
+In your custom SCSS file (for example `src/assets/scss/themes/theme.myCustomTheme.scss`), first override any Element-UI variables you need, then import the full Element-UI stylesheet:
 
 ```scss
 // src/assets/scss/themes/theme.myCustomTheme.scss
@@ -66,7 +66,7 @@ After you finish your SCSS file, open your `webpack.config.js` and add it under 
 
 ### Important Notes
 
-VRCX's CSS is deeply nested, with multiple layers of overrides. Changes in upstream files (for example, app.scss) may affect your custom theme unexpectedly.
+VRCX's CSS is deeply nested, with multiple layers of overrides. Changes in upstream files (for example, `app.scss`) may affect your custom theme unexpectedly.
 
 ### Reference
 
