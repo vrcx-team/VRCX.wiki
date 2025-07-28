@@ -1,3 +1,85 @@
+## Custom theme with Element-UI SCSS Variables
+
+VRCX supports using Element-UI's built-in SCSS variables for custom themes.
+
+### Theme Definition
+
+The theme definition file lives at:
+
+`/src/shared/constants/theme.js`
+
+Inside that file, each theme entry has these properties:
+
+- **cssFile**  
+  The name of the SCSS file you are developing
+
+- **requiresDarkBase**  
+  A boolean that indicates whether your theme is built on top of VRCX's own dark theme (not recommended).
+
+- **isDark**  
+  A boolean that determines whether the external program's title bar and other UI elements use a dark or light mode.
+
+- **name**  
+  The key for your theme's display name. You must add a corresponding entry in `i18n.json`.
+
+```js
+// example snippet from /src/shared/constants/theme.js
+{
+  cssFile: 'theme.myCustomTheme.scss',
+  requiresDarkBase: false,
+  isDark: false,
+  name: 'my_custom_theme'
+}
+```
+
+### Override SCSS Variables in Your Theme
+
+In your custom SCSS file (for example `src/styles/theme.myCustomTheme.scss`), first override any Element-UI variables you need, then import the full Element-UI stylesheet:
+
+```scss
+// src/assets/scss/themes/theme.myCustomTheme.scss
+
+/* 1. Override theme color */
+$--color-primary: teal;
+
+/* 2. Specify icon font path (required) */
+$--font-path: "~element-ui/lib/theme-chalk/fonts";
+
+/* 3. Pull in all Element-UI styles */
+@import "~element-ui/packages/theme-chalk/src/index";
+
+/* 4. Add your own styles (optional) */
+```
+
+### Adding Your SCSS Entry
+
+After you finish your SCSS file, open your `webpack.config.js` and add it under the entry section:
+
+```js
+// webpack.config.js
+  entry: {
+    // …other entries…
+    'theme.myCustomTheme': `${themeBasePath}theme.myCustomTheme.scss`,
+  },
+  // …rest of config…
+```
+
+### Important Notes
+
+VRCX's CSS is deeply nested, with multiple layers of overrides. Changes in upstream files (for example, app.scss) may affect your custom theme unexpectedly.
+
+### Reference
+
+You can find the Element-UI SCSS variable names here:
+
+- [Element Chalk Variables](https://github.com/ElementUI/theme-chalk/blob/master/src/common/var.scss)
+
+And for more details on building a custom Element-UI theme, see the official guide:
+
+- [Element UI Custom Theme](https://element.eleme.io/#/en-US/component/custom-theme)
+
+## Custom theme with `custom.css`
+
 To install a theme place `custom.css` into your `%AppData%\VRCX` folder then press `Shift + Alt + R`.
 
 Most of these themes are now included by default in `Settings -> Appearance -> Theme`, themes may become broken over time due to VRCX updates.
