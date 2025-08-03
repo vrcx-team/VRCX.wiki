@@ -27,7 +27,7 @@
 - Run build outside of IDE
   - `.\build\Cef\VRCX.exe`
   - Release: Auto build script changes with `npm run watch` then reload with `Ctrl + R`
-  - Debug: Hot-reload with `npm run dev`
+  - Debug: First run `npm run prod` to copy needed files then run `npm run dev` for hot-reload.
 
 - Create release zip
   - Run `build-scripts\make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
