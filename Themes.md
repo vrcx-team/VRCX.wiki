@@ -14,7 +14,7 @@ Inside that file, each theme entry has these properties:
   The name of the SCSS file you are developing
 
 - **requiresDarkBase**  
-  A boolean that indicates whether your theme is built on top of VRCX's own dark theme (not recommended).
+  A boolean that indicates whether your theme is built on top of VRCX's own dark theme.
 
 - **isDark**  
   A boolean that determines whether the external program's title bar and other UI elements use a dark or light mode.
