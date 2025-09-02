@@ -29,13 +29,20 @@
   - Release: Auto build script changes with `npm run watch` then reload with `Ctrl + R`
   - Debug: First run `npm run prod` to copy needed files then run `npm run dev` for hot-reload.
 
+- Overlay debug
+  - in Chrome visit `chrome://inspect`
+  - Configure network targets, add `localhost:8089`
+
 - Create release zip
   - Run `build-scripts\make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
 
 - Create release setup
   - Run `build-scripts\build-all.ps1` this will also runs all the steps above for you.
 
-## Linux
+## Linux (x64/arm64)
+
+- Packages needed for running AppImage, will vary depending on distro, if you can already run the AppImage you don't need to install these
+  - zlib1g, fuse, fuse2, libfuse2
 
 - Get source code
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
@@ -47,7 +54,8 @@
     - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
   - Build Dotnet
     - GUI: Open solution file (.sln) with Rider, restore NuGet packages and build project "VRCX-Electron".
-    - CLI: Run `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:Platform=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m --self-contained`
+    - CLI (x64): `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a x64 --self-contained`
+    - CLI (arm64): `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64 --self-contained`
 
 - Build Node.js
   - Install nodejs and npm
@@ -56,30 +64,25 @@
     - other [Installing Node.js via Package Managers](https://nodejs.org/en/download/package-manager/all)
   - Restore node modules, only necessity for first build `npm ci`
   - Build main app `npm run prod-linux` or `npm run watch-linux` for auto build
-  - Build electron, only necessity for first build `npm run build-electron`
+  - Build electron, only necessity for first build.
+    - x64 `npm run build-electron`
+    - arm64 `npm run build-electron-arm64`
   - Launch app `npm run start-electron`
 
 
-## macOS
-- ARM64 (Unofficial support by @i0ntempest)
-  - Install .NET 9 x64 SDK, node and npm.
-  - `export DOTNET_ROOT=/usr/local/share/dotnet/x64`
-  - `node src-electron/patch-package-version.js`
-  - `/usr/local/share/dotnet/x64/dotnet build Dotnet/VRCX-Electron.csproj -c Release -a x64 -v detailed`
-  - `npm install --arch=x64` 
-  - `npm run prod-linux --arch=x64`
-  - Change deployment target based on your OS version `./node_modules/.bin/electron-builder -c.mac.minimumSystemVersion=15.0 -c.mac.target=dir -c.mac.identity=null -c.mac.category=public.app-category.utilities --x64`
-  - Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
-- x64
-  - Install [brew](https://brew.sh)
-  - `brew install --cask dotnet-sdk`
-  - `brew install node git`
-  - `git clone "https://github.com/vrcx-team/VRCX.git"`
-  - `cd VRCX`
-  - `dotnet build Dotnet/VRCX-Electron.csproj -c Release`
-  - `npm ci`
-  - `npm run prod-linux`
+## macOS (x64/arm64)
+- Install [brew](https://brew.sh)
+- `brew install --cask dotnet-sdk`
+- `brew install node git`
+- `git clone "https://github.com/vrcx-team/VRCX.git"`
+- `cd VRCX`
+- `npm ci`
+- `npm run prod-linux`
+- arm64
+  - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64 --self-contained`
   - `npm run build-electron`
-  - `npm run start-electron` or open ./VRCX/build folder for .app and .dmg files
-
-  
+- x64
+  - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a x64 --self-contained`
+  - `npm run build-electron-arm64`
+- `npm run start-electron` or open ./VRCX/build folder for .app and .dmg files
+- Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
