@@ -26,7 +26,7 @@
 
 - Run build outside of IDE
   - `.\build\Cef\VRCX.exe`
-  - Release: Auto build script changes with `npm run watch` then reload with `Ctrl + R`
+  - Release: Build script changes with `npm run prod` then reload with `Ctrl + R`
   - Debug: First run `npm run prod` to copy needed files then run `npm run dev` for hot-reload.
 
 - Overlay debug
