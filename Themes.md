@@ -81,9 +81,10 @@ And for more details on building a custom Element-UI theme, see the official gui
 ## Custom theme with `custom.css`
 
 To install a theme place `custom.css` into your `%AppData%\VRCX` folder then press `Shift + Alt + R`.
+Themes may become broken over time due to VRCX updates.
 
-Most of these themes are now included by default in `Settings -> Appearance -> Theme`, themes may become broken over time due to VRCX updates.
 
+## Legacy broken themes
 [Dark Vanilla](https://github.com/MintLily/Dark-Vanilla/tree/main/VRCX) by [MintLily](https://github.com/MintLily)
 ![dark-vanilla](https://user-images.githubusercontent.com/11171153/190136499-13ab2fe3-9fed-4b45-a764-e8665993d994.png)
 
