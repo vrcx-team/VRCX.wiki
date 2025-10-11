@@ -80,9 +80,9 @@
 - `npm run prod-linux`
 - arm64
   - `dotnet build 'Dotnet/VRCX-Electron-arm64.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64`
-  - `npm run build-electron`
+  - `npm run build-electron-arm64`
 - x64
   - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -p:PlatformTarget=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a x64`
-  - `npm run build-electron-arm64`
+  - `npm run build-electron`
 - `npm run start-electron` or open ./VRCX/build folder for .app and .dmg files
 - Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
