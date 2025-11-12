@@ -8,17 +8,33 @@ Here you'll find feature documentation, developer resources, and general informa
 
 ## Common issues
 
+
 ### **VRCX wont open or opens to a white screen**
 
 This can be caused by a many different things here's a list of things to try:
 
+- VRCX memory leak, hopefully this wont be an issue for long. 
 - Install [Microsoft Visual C++ Redistributable 2019](https://superanimalpet.com/ffs/).
 - Reboot your computer, maybe another process is trying to read the database file.
 - Disable antivirus software, Avast and AVG are known to delete Cef/VRCX.
 - Remove AVerMedia AssistCentral this is known to cause problems with VRCX for some unknown reason.
 - Unstable RAM can be a potential cause, remove any RAM overclock and run MemTest86.
-- Run VRCX as administrator, this can fix it on some rare occasions.
 - Test a fresh database, first close VRCX then backup your current database by opening `%AppData%` and renaming the `VRCX` folder to something like `VRCX.Backup`, if this solves it but you'd like to still keep your data follow the steps bellow on how to repair your database.
+
+
+### **The SSL connection could not be established**
+- Disable any VPN, if this fixes the issue, you may be able to add an exception for VRCX to continue using the VPN.
+- Change DNS server to something like [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setup/).
+- Try [Cloudflare warp](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).
+- If you have multiple uplinks or your IP changes often you may need to use a VPN.
+- Manually update root certs, run PowerShell as admin and paste this in.
+```
+mkdir C:\trusted-root-certs
+cd C:\trusted-root-certs
+Certutil -generateSSTFromWU roots.sst
+$sstStore = (Get-ChildItem -Path c:\trusted-root-certs\roots.sst)
+$sstStore | Import-Certificate -CertStoreLocation Cert:\LocalMachine\Root
+```
 
 
 ### **VRCX running slow**
@@ -32,6 +48,7 @@ This can be caused by a many different things here's a list of things to try:
 ### **SteamVR Overlay not working**
 
 - Disable SteamVR safe mode.
+- Ensure SteamVR isn't set to a legacy version in `Steam -> Properties... -> Betas`.
 - If your computer has an iGPU follow these [steps](https://www.windowsdigitals.com/force-chrome-firefox-game-to-use-nvidia-gpu-integrated-graphics/).
 
 
