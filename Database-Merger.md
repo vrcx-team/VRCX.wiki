@@ -1,5 +1,7 @@
 ### DBMerger
-Merging VRCX databases may cause issues, insure you've backed up your `%AppData%\VRCX` folder before continuing.
+Merging VRCX databases is not recommended and may cause issues, insure you've backed up your `%AppData%\VRCX` folder before continuing.
+
+Download from [here](https://drive.google.com/file/d/1cSmvqCOKWPLfclWZ9mex_IIhrmBXcftx/view?usp=sharing)
 
 ### Usage
 The merger is like any command line tool. It cannot be used while VRCX is running. It takes the following args:
