@@ -1,7 +1,7 @@
 ### DBMerger
 Merging VRCX databases is not recommended and may cause issues, insure you've backed up your `%AppData%\VRCX` folder before continuing.
 
-Download from [here](https://drive.google.com/file/d/1GhnI0SdcT2-l4Pyb2rt0YKiO9yyYXgcu/view?usp=sharing)
+Download from [here](https://drive.google.com/file/d/1M3imDnKUoQztawJc1TlGKCPnopeYrwtA/view?usp=sharing)
 
 Example command `DBMerger.exe -o "C:\Users\user\Desktop\old.sqlite3" -n "C:\Users\user\Desktop\new.sqlite3`
 
