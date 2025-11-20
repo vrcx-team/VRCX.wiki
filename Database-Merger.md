@@ -3,6 +3,8 @@ Merging VRCX databases is not recommended and may cause issues, insure you've ba
 
 Download from [here](https://drive.google.com/file/d/1GhnI0SdcT2-l4Pyb2rt0YKiO9yyYXgcu/view?usp=sharing)
 
+Example command `DBMerger.exe -o "C:\Users\user\Desktop\old.sqlite3" -n "C:\Users\user\Desktop\new.sqlite3`
+
 ### Usage
 The merger is like any command line tool. It cannot be used while VRCX is running. It takes the following args:
 | Arg | Required? | Description |
