@@ -12,7 +12,7 @@
   - These scripts will set up the Node.js environment and create necessary symbolic links for the build process.
 
 - Build .NET
-  - Install [.NET 9.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+  - Install [.NET 10.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
   - Install [Microsoft Visual C++ 2022](https://aka.ms/vs/17/release/vc_redist.x64.exe)
   - Install [Visual Studio](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider) if they aren't already installed.
   - In Visual Studio/Rider "Open Project/Solution" and browse to the [Solution file (.sln)](https://docs.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file) provided inside the downloaded source code.
