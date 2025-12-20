@@ -27,6 +27,8 @@ This can be caused by a many different things here's a list of things to try:
 - Change DNS server to something like [Cloudflare](https://developers.cloudflare.com/1.1.1.1/setup/).
 - Try [Cloudflare warp](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/warp/download-warp/).
 - If you have multiple uplinks or your IP changes often you may need to use a VPN.
+- Run Windows update.
+- Manual time sync, open Windows Settings, Select Time & language > Date & time, scroll down to "Additional settings" and click the "Sync now" button.
 - Manually update root certs, run PowerShell as admin and paste this in.
 ```
 mkdir C:\trusted-root-certs
