@@ -63,11 +63,14 @@
     - ubuntu `sudo apt install nodejs npm`
     - other [Installing Node.js via Package Managers](https://nodejs.org/en/download/package-manager/all)
   - Restore node modules, only necessity for first build `npm ci`
-  - Build main app `npm run prod-linux` or `npm run watch-linux` for auto build
-  - Build electron, only necessity for first build.
+  - Build main app `npm run prod-linux`
+  - Build Electron AppImage
     - x64 `npm run build-electron`
     - arm64 `npm run build-electron-arm64`
-  - Launch app `npm run start-electron`
+
+- Run with hot-reload
+  - In a separate terminal run `npm run dev-linux`
+  - Launch app with `npm run start-electron`
 
 
 ## macOS (x64/arm64)
