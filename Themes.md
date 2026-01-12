@@ -1,4 +1,4 @@
-## Custom theme with Element-UI SCSS Variables
+## Custom theme with Element-UI SCSS Variables - Outdated
 
 VRCX supports using Element-UI's built-in SCSS variables for custom themes.
 
