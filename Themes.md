@@ -1,82 +1,69 @@
-## Custom theme with Element-UI SCSS Variables - Outdated
+## Customizing the Theme
 
-VRCX supports using Element-UI's built-in SCSS variables for custom themes.
+VRCX uses **shadcn/ui** for its interface. You can easily personalize the look of the application by overriding specific CSS variables.
 
-### Theme Definition
+### 1. Where to Customize
 
-The theme definition file lives at:
+To ensure your changes are preserved when the app updates, please do not modify the core files. Instead, use a custom style sheet:
 
-`src/shared/constants/theme.js`
+* **File Name:** `custom.css`
+* **Directory:** `%AppData%/VRCX`
+* **Reference:** You can use `src/styles/globals.css` in the source code as a guide to see which variables are available, but always put your own overrides in the `custom.css` file located in your AppData folder.
 
-Inside that file, each theme entry has these properties:
+### 2. What You Can Change
 
-- **cssFile**  
-  The name of the SCSS file you are developing
+The overall look of the app is controlled by a set of CSS variables. Changing these will update the theme globally:
 
-- **requiresDarkBase**  
-  A boolean that indicates whether your theme is built on top of VRCX's own dark theme.
+| Variable | Controls |
+| :--- | :--- |
+| `--background` / `--foreground` | **Main Surfaces**: Primary background and text colors. |
+| `--primary` / `--primary-foreground` | **Brand Color**: Colors for buttons, active states, and highlights. |
+| `--card`, `--muted`, `--border` | **Secondary Elements**: Card backgrounds, subtle text, and dividers. |
+| `--radius` | **Corner Roundness**: The curvature of buttons and panels (e.g., `0.5rem`). |
 
-- **isDark**  
-  A boolean that determines whether the external program's title bar and other UI elements use a dark or light mode.
+### 3. About Color Formats (OKLCH)
 
-- **name**  
-  The key for your theme's display name. You must add a corresponding entry in i18n.json.
+By default, VRCX uses the **OKLCH** color format (e.g., `0.6 0.2 250`). OKLCH is excellent for maintaining consistent brightness across different hues.
 
-```js
-// example snippet from src/shared/constants/theme.js
-{
-  cssFile: 'theme.myCustomTheme.scss',
-  requiresDarkBase: false,
-  isDark: false,
-  name: 'my_custom_theme'
+**However, you can use any CSS-compatible format you prefer**, including:
+* **OKLCH** (Default): `0.7 0.15 200`
+* **Hex**: `#3b82f6`
+* **HSL**: `220 90% 56%`
+* **RGB**: `59 130 246`
+
+### 4. Example Configuration
+
+Copy and paste this into your `%AppData%/VRCX/custom.css` file to get started. You can define separate styles for **Light Mode (`:root`)** and **Dark Mode (`.dark`)**.
+
+```css
+/* %AppData%/VRCX/custom.css */
+
+/* Light Mode Styles */
+:root {
+  --background: 0.98 0.01 200;      /* OKLCH Format */
+  --foreground: 0.2 0.02 200;
+  
+  --primary: #3b82f6;               /* Hex Format */
+  --primary-foreground: #ffffff;
+  
+  --radius: 0.5rem;                 /* Rounded corners */
+}
+
+/* Dark Mode Styles */
+.dark {
+  --background: 0.15 0.02 250;
+  --foreground: 0.95 0.01 250;
+  --primary: 0.7 0.18 250;
+  --primary-foreground: 0.1 0.02 250;
 }
 ```
 
-### Override SCSS Variables in Your Theme
+### 5. Advanced Customization (Optional)
+If you want to go deeper—such as customizing spacing, specific utility classes, or adding new design tokens—you can refer to the official documentation:
 
-In your custom SCSS file (for example `src/assets/scss/themes/theme.myCustomTheme.scss`), first override any Element-UI variables you need, then import the full Element-UI stylesheet:
+[Tailwind CSS Theme Customization](https://tailwindcss.com/docs/theme)
 
-```scss
-// src/assets/scss/themes/theme.myCustomTheme.scss
-
-/* 1. Override theme color */
-$--color-primary: teal;
-
-/* 2. Specify icon font path (required) */
-$--font-path: "~element-ui/lib/theme-chalk/fonts";
-
-/* 3. Pull in all Element-UI styles */
-@import "~element-ui/packages/theme-chalk/src/index";
-
-/* 4. Add your own styles (optional) */
-```
-
-### Adding Your SCSS Entry
-
-After you finish your SCSS file, open your `webpack.config.js` and add it under the entry section:
-
-```js
-// webpack.config.js
-  entry: {
-    // …other entries…
-    'theme.myCustomTheme': `${themeBasePath}theme.myCustomTheme.scss`,
-  },
-  // …rest of config…
-```
-
-### Important Notes
-
-VRCX's CSS is deeply nested, with multiple layers of overrides. Changes in upstream files (for example, `app.scss`) may affect your custom theme unexpectedly.
-
-### Reference
-
-You can find the Element-UI SCSS variable names here:
-
-- [Element Chalk Variables](https://github.com/ElementUI/theme-chalk/blob/master/src/common/var.scss)
-
-And for more details on building a custom Element-UI theme, see the official guide:
-
-- [Element UI Custom Theme](https://element.eleme.io/#/en-US/component/custom-theme)
+[shadcn/ui Theming Guide](https://ui.shadcn.com/docs/theming)
 
 ## Custom theme with `custom.css`
 
