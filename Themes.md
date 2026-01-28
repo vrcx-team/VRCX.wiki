@@ -40,30 +40,37 @@ Copy and paste this into your `%AppData%/VRCX/custom.css` file to get started. Y
 
 /* Light Mode Styles */
 :root {
-  --background: 0.98 0.01 200;      /* OKLCH Format */
-  --foreground: 0.2 0.02 200;
-  
-  --primary: #3b82f6;               /* Hex Format */
-  --primary-foreground: #ffffff;
-  
-  --radius: 0.5rem;                 /* Rounded corners */
+  /* Base */
+  --background: oklch(0.98 0.01 200) !important;
+  --foreground: oklch(0.20 0.02 200) !important;
+
+  /* Primary
+  --primary: oklch(0.62 0.20 255) !important;
+  --primary-foreground: oklch(0.98 0.01 255) !important;
+
+  /* Radius */
+  --radius: 0.5rem !important;
 }
 
 /* Dark Mode Styles */
 .dark {
-  --background: 0.15 0.02 250;
-  --foreground: 0.95 0.01 250;
-  --primary: 0.7 0.18 250;
-  --primary-foreground: 0.1 0.02 250;
+  /* Base */
+  --background: oklch(0.15 0.02 250) !important;
+  --foreground: oklch(0.95 0.01 250) !important;
+
+  /* Primary */
+  --primary: oklch(0.72 0.18 255) !important;
+  --primary-foreground: oklch(0.12 0.02 255) !important;
 }
+
 ```
 
 ### 5. Advanced Customization (Optional)
 If you want to go deeper—such as customizing spacing, specific utility classes, or adding new design tokens—you can refer to the official documentation:
 
-[Tailwind CSS Theme Customization](https://tailwindcss.com/docs/theme)
-
 [shadcn/ui Theming Guide](https://ui.shadcn.com/docs/theming)
+
+[Tailwind CSS Theme Customization](https://tailwindcss.com/docs/theme)
 
 ## Custom theme with `custom.css`
 
