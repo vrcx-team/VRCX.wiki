@@ -44,7 +44,7 @@ Copy and paste this into your `%AppData%/VRCX/custom.css` file to get started. Y
   --background: oklch(0.98 0.01 200) !important;
   --foreground: oklch(0.20 0.02 200) !important;
 
-  /* Primary
+  /* Primary */
   --primary: oklch(0.62 0.20 255) !important;
   --primary-foreground: oklch(0.98 0.01 255) !important;
 
