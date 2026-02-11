@@ -11,5 +11,9 @@ For our Linux and macOS builds we use Electron because it has a natively support
 ---
 
 # Running VRCX on macOS
+### Brew
+- Stable `brew install vrcx-team/vrcx-tap/vrcx`
+- Nightly `brew install vrcx-team/vrcx-tap/vrcx@nightly`
+### Manual
 - Download latest .dmg from [Releases](https://github.com/vrcx-team/VRCX/releases) or Beta/Nightly version available [here](https://github.com/Natsumi-sama/VRCX/releases).
 - If you get the error "App Is Damaged And Can't Be Opened", run `xattr -dr com.apple.quarantine /Applications/VRCX.app`, blame Apple.
