@@ -6,6 +6,8 @@ For our Linux and macOS builds we use Electron because it has a natively support
 - A .desktop file will be automatically created here `~/.local/share/applications/VRCX.desktop`, if this is undesirable for whatever reason, running with the launch arg `--no-desktop` will disable this behavior.
 - `--x11` to run with xorg.
 - Additional community provided information [here](https://lvra.gitlab.io/docs/vrchat/vrcx/).
+- If you have an error starting the AppImage you may need one of these packages, it will vary depending on your distro, if you can already run the AppImage you don't need to install these.
+  - zlib1g, fuse, fuse2, libfuse2
 - For support we have a Linux support channel on our [Discord](https://vrcx.app/discord).
 
 ---
