@@ -8,6 +8,7 @@ For our Linux and macOS builds we use Electron because it has a natively support
 - Additional community provided information [here](https://lvra.gitlab.io/docs/vrchat/vrcx/).
 - If you have an error starting the AppImage you may need one of these packages, it will vary depending on your distro, if you can already run the AppImage you don't need to install these.
   - zlib1g, fuse, fuse2, libfuse2
+- Sandbox error? run with `--no-sandbox`.
 - For support we have a Linux support channel on our [Discord](https://vrcx.app/discord).
 
 ---
