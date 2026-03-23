@@ -1,4 +1,4 @@
-# `401 auth/user` & Connection Issues
+# 401 auth/user & Connection Issues
 
 If you encounter a **"401 auth/user"** error in VRCX, please follow this guide to troubleshoot your network environment.
 
@@ -37,7 +37,3 @@ In certain regions or network configurations, IPv6 can cause intermittent authen
 Always verify if the issue is global before changing your settings.
 * **Check:** [VRChat Status Page](https://status.vrchat.com/)
 * If the API is undergoing maintenance or experiencing degraded performance, authentication errors may occur regardless of your local configuration.
-
----
-
-> **Disclaimer:** These steps are provided as general guidance. Because VRCX relies on external API responses and local network conditions, we cannot provide a definitive solution for individual environment issues.
