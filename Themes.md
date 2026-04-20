@@ -77,6 +77,9 @@ If you want to go deeper—such as customizing spacing, specific utility classes
 To install a theme place `custom.css` into your `%AppData%\VRCX` folder then press `Shift + Alt + R`.
 Themes may become broken over time due to VRCX updates.
 
+## Working themes
+[Rosé Pine](https://github.com/Ari-43/rose-pine-vrcx) by [Ari-43](https://github.com/Ari-43)
+![rose-pine](https://github.com/user-attachments/assets/2b3877a1-2052-4b70-bd4e-ee87bf9c89b5)
 
 ## Legacy broken themes
 [Dark Vanilla](https://github.com/MintLily/Dark-Vanilla/tree/main/VRCX) by [MintLily](https://github.com/MintLily)
