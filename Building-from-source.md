@@ -15,6 +15,8 @@
   - Install [.NET 10.0 SDK x64](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
   - Install [Microsoft Visual C++ 2022](https://aka.ms/vs/17/release/vc_redist.x64.exe)
   - Install [Visual Studio](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider) if they aren't already installed.
+  - Install [NSIS](https://sourceforge.net/projects/nsis/)
+  - Install [7-zip](https://www.7-zip.org/download.html)
   - In Visual Studio/Rider "Open Project/Solution" and browse to the [Solution file (.sln)](https://docs.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file) provided inside the downloaded source code.
   - Set [Configuration](https://docs.microsoft.com/en-us/visualstudio/ide/understanding-build-configurations?view=vs-2019) to Release/Debug (needs to match up with node.js), Platform to "x64" and Project to "VRCX-Cef".
   - Restore [NuGet](https://docs.microsoft.com/en-us/nuget/consume-packages/package-restore#restore-packages-automatically-using-visual-studio) packages.
