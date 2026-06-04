@@ -77,7 +77,7 @@
 
 ## macOS (x64/arm64)
 - Install [brew](https://brew.sh)
-- `brew install --cask dotnet-sdk`
+- `brew install --cask dotnet-sdk@9`
 - `brew install node git`
 - `git clone "https://github.com/vrcx-team/VRCX.git"`
 - `cd VRCX`
