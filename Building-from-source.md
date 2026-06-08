@@ -44,7 +44,8 @@
 ## Linux (x64/arm64)
 
 - Packages needed for running AppImage, will vary depending on distro, if you can already run the AppImage you don't need to install these
-  - zlib1g, fuse, fuse2, libfuse2
+  - Ubuntu >= 24.04 ONLY libfuse2t64
+  - Otherwise check distro: zlib1g, fuse, fuse2, libfuse2
 
 - Get source code
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
