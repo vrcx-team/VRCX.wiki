@@ -1,9 +1,18 @@
 ### DBMerger
-Merging VRCX databases is not recommended and may cause issues, insure you've backed up your `%AppData%\VRCX` folder before continuing.
+Merging VRCX databases is not recommended and may cause issues, ensure you've closed VRCX and backed up your `%AppData%\VRCX` folder before continuing.
 
-Download from [here](https://drive.google.com/file/d/1M3imDnKUoQztawJc1TlGKCPnopeYrwtA/view?usp=sharing)
+When moving/renaming your `.sqlite3` files, do the same for `.sqlite3-shm` & `.sqlite3-wal` files, e.g.
+```
+VRCX.sqlite3     -> new.sqlite3
+VRCX.sqlite3-shm -> new.sqlite3-shm
+VRCX.sqlite3-wal -> new.sqlite3-wal
+```
 
-Example command `DBMerger.exe -o "C:\Users\user\Desktop\old.sqlite3" -n "C:\Users\user\Desktop\new.sqlite3"`
+- Install Dotnet 10 runtime from [here](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
+- Download DBMerger from [here](https://github.com/vrcx-team/VRCX/releases/download/v2026.07.18/DBMerger.zip)
+- Open cmd inside DBMerger folder.
+- Example merge command `DBMerger.exe -o "C:\Users\user\Desktop\old.sqlite3" -n "C:\Users\user\Desktop\new.sqlite3"`
+- Copy/rename your `new.sqlite3` to `%AppData%\VRCX\VRCX.sqlite3`
 
 ### Usage
 The merger is like any command line tool. It cannot be used while VRCX is running. It takes the following args:
