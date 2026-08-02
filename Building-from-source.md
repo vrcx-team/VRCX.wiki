@@ -51,9 +51,9 @@
   - Download latest source code [zip](https://github.com/vrcx-team/VRCX/archive/master.zip) or clone repo with `git clone "https://github.com/vrcx-team/VRCX.git"`
 
 - Build .NET
-  - Install Dotnet 9.0 SDK
-    - arch `sudo pacman -S dotnet-sdk-9.0`
-    - ubuntu `sudo apt install dotnet-sdk-9.0`
+  - Install Dotnet 10.0 SDK
+    - arch `sudo pacman -S dotnet-sdk-10.0`
+    - ubuntu `sudo apt install dotnet-sdk-10.0`
     - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
   - Build Dotnet
     - GUI: Open solution file (.sln) with Rider, restore NuGet packages and build project "VRCX-Electron".
@@ -78,7 +78,7 @@
 
 ## macOS (x64/arm64)
 - Install [brew](https://brew.sh)
-- `brew install --cask dotnet-sdk@9`
+- `brew install --cask dotnet-sdk@10`
 - `brew install node git`
 - `git clone "https://github.com/vrcx-team/VRCX.git"`
 - `cd VRCX`
