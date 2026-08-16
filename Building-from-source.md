@@ -66,13 +66,13 @@
     - ubuntu `sudo apt install nodejs npm`
     - other [Installing Node.js via Package Managers](https://nodejs.org/en/download/package-manager/all)
   - Restore node modules, only necessity for first build `npm ci`
-  - Build main app `npm run prod-linux`
+  - Build main app `npm run prod`
   - Build Electron AppImage
     - x64 `npm run build-electron`
     - arm64 `npm run build-electron-arm64`
 
 - Run with hot-reload
-  - In a separate terminal run `npm run dev-linux`
+  - In a separate terminal run `npm run dev`
   - Launch app with `npm run start-electron`
 
 
@@ -83,7 +83,7 @@
 - `git clone "https://github.com/vrcx-team/VRCX.git"`
 - `cd VRCX`
 - `npm ci`
-- `npm run prod-linux`
+- `npm run prod`
 - arm64
   - `dotnet build 'Dotnet/VRCX-Electron-arm64.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64`
   - `npm run build-electron-arm64`
