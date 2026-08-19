@@ -17,7 +17,7 @@
   - Install [Visual Studio](https://visualstudio.microsoft.com/) or [Rider](https://www.jetbrains.com/rider) if they aren't already installed.
   - Install [NSIS](https://sourceforge.net/projects/nsis/)
   - Install [7-zip](https://www.7-zip.org/download.html)
-  - In Visual Studio/Rider "Open Project/Solution" and browse to the [Solution file (.sln)](https://docs.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file) provided inside the downloaded source code.
+  - In Visual Studio/Rider "Open Project/Solution" and browse to the [Solution file (.slnx)](https://docs.microsoft.com/en-us/visualstudio/extensibility/internals/solution-dot-sln-file) provided inside the downloaded source code.
   - Set [Configuration](https://docs.microsoft.com/en-us/visualstudio/ide/understanding-build-configurations?view=vs-2019) to Release/Debug (needs to match up with node.js), Platform to "x64" and Project to "VRCX-Cef".
   - Restore [NuGet](https://docs.microsoft.com/en-us/nuget/consume-packages/package-restore#restore-packages-automatically-using-visual-studio) packages.
     - VS: Right click "Solution" in Solution Explorer -> Restore NuGet Packages
@@ -36,7 +36,7 @@
   - Configure network targets, add `localhost:8089`
 
 - Create release zip
-  - Run `build-scripts\make-zip.cmd` for [Bandizip](https://www.bandisoft.com/bandizip) or `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
+  - Run `build-scripts\make-zip-7z.cmd` for [7-Zip](https://www.7-zip.org) from the **root of the project**.
 
 - Create release setup
   - Run `build-scripts\build-all.ps1` this will also runs all the steps above for you.
@@ -56,9 +56,9 @@
     - ubuntu `sudo apt install dotnet-sdk-10.0`
     - other [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
   - Build Dotnet
-    - GUI: Open solution file (.sln) with Rider, restore NuGet packages and build project "VRCX-Electron".
-    - CLI (x64): `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -p:PlatformTarget=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a x64`
-    - CLI (arm64): `dotnet build 'Dotnet/VRCX-Electron-arm64.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64`
+    - GUI: Open solution file (.slnx) with Rider, restore NuGet packages and build project "VRCX-Electron".
+    - CLI (x64): `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -t:"Clean;Build" -maxcpucount --runtime linux-x64`
+    - CLI (arm64): `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -t:"Clean;Build" -maxcpucount --runtime linux-arm64`
 
 - Build Node.js
   - Install nodejs and npm
@@ -85,10 +85,10 @@
 - `npm ci`
 - `npm run prod`
 - arm64
-  - `dotnet build 'Dotnet/VRCX-Electron-arm64.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -p:PlatformTarget=arm64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a arm64`
+  - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=arm64 -t:"Clean;Build" -maxcpucount --runtime osx-arm64`
   - `npm run build-electron-arm64`
 - x64
-  - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -p:PlatformTarget=x64 -p:RestorePackagesConfig=true -t:"Restore;Clean;Build" -m -a x64`
+  - `dotnet build 'Dotnet/VRCX-Electron.csproj' -p:Configuration=Release -p:WarningLevel=0 -p:Platform=x64 -t:"Clean;Build" -maxcpucount --runtime osx-x64`
   - `npm run build-electron`
 - `npm run start-electron` or open ./VRCX/build folder for .app and .dmg files
 - Optionally sign the app bundle `codesign --sign - --deep build/mac/VRCX.app/`
